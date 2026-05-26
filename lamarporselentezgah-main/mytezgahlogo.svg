@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="katman_1" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 595.3 841.9">
+  <!-- Generator: Adobe Illustrator 29.3.1, SVG Export Plug-In . SVG Version: 2.1.0 Build 151)  -->
+  <defs>
+    <style>
+      .st0 {
+        fill: #0ea5e9;
+        font-family: SegoeUI, 'Segoe UI';
+        font-size: 25.2px;
+      }
+
+      .st0, .st1, .st2, .st3 {
+        isolation: isolate;
+      }
+
+      .st1 {
+        fill: #0f172a;
+        font-family: SegoeUI-Bold, 'Segoe UI';
+        font-weight: 700;
+      }
+
+      .st1, .st3 {
+        font-size: 42px;
+      }
+
+      .st2 {
+        fill: #94a3b8;
+        font-family: SegoeUI-Semibold, 'Segoe UI';
+        font-size: 9.8px;
+        font-weight: 600;
+        letter-spacing: .5em;
+      }
+
+      .st4 {
+        fill: none;
+        stroke: #e2e8f0;
+        stroke-miterlimit: 2.8;
+        stroke-width: 1.1px;
+      }
+
+      .st3 {
+        fill: #64748b;
+        font-family: SegoeUI-Light, 'Segoe UI';
+        font-weight: 300;
+      }
+    </style>
+  </defs>
+  <g id="logo-text">
+    <text class="st3" transform="translate(165.6 407.9)"><tspan x="0" y="0">my</tspan></text>
+    <text class="st1" transform="translate(210.9 407.6)"><tspan x="0" y="0" xml:space="preserve"> tezgah</tspan></text>
+    <text class="st0" transform="translate(355.9 407.9)"><tspan x="0" y="0">.com</tspan></text>
+    <text class="st2" transform="translate(163.5 434.3)"><tspan x="0" y="0" xml:space="preserve">  MUTFAK TEZGAHI İMALATI</tspan></text>
+    <line class="st4" x1="162.6" y1="418.1" x2="440.6" y2="418.1"/>
+  </g>
+</svg>

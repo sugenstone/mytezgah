@@ -1,0 +1,122 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  name      String?
+  email     String?  @unique
+  password  String?
+  image     String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Category {
+  id                String    @id @default(cuid())
+  name              String
+  slug              String    @unique
+  description       String?
+  /// JSON array of common feature strings shared by all products in this category
+  commonFeatures    String?
+  /// JSON array of {key, value} technical details shared by all products in this category
+  commonTechnicalDetails String?
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+  products          Product[]
+}
+
+model Product {
+  id               String   @id @default(cuid())
+  name             String
+  slug             String   @unique
+  description      String?
+  content          String?
+  price            Float?
+  isFeatured       Boolean  @default(false)
+  isNew            Boolean  @default(false)
+  features         String?
+  technicalDetails String?
+  metaTitle        String?
+  metaDescription  String?
+  mainImage        String?
+  surfacePresetId  String?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+  images           Media[]
+  categories       Category[]
+  surfacePreset    SurfacePreset? @relation(fields: [surfacePresetId], references: [id])
+}
+
+model SurfacePreset {
+  id                  String    @id @default(cuid())
+  name                String
+  description         String?
+  // PBR material parameters
+  roughness           Float     @default(0.5)
+  metalness           Float     @default(0.0)
+  clearcoat           Float     @default(0.0)
+  clearcoatRoughness  Float     @default(0.1)
+  reflectivity        Float     @default(0.5)
+  envMapIntensity     Float     @default(1.0)
+  normalScale         Float     @default(0.5)
+  displacementScale   Float     @default(0.0)
+  textureRepeat       Float     @default(1.0)
+  baseColor           String    @default("#ffffff")
+  // Environment
+  environment         String    @default("studio")
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
+  products            Product[]
+}
+
+model BlogPost {
+  id              String   @id @default(cuid())
+  title           String
+  slug            String   @unique
+  excerpt         String?
+  content         String?
+  featuredImage   String?
+  published       Boolean  @default(false)
+  metaTitle       String?
+  metaDescription String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+model Media {
+  id        String   @id @default(cuid())
+  url       String
+  name      String
+  type      String
+  size      Int
+  productId String?
+  createdAt DateTime @default(now())
+  alt       String?
+  title     String?
+  product   Product? @relation(fields: [productId], references: [id])
+}
+
+model Setting {
+  id        String   @id @default(cuid())
+  key       String   @unique
+  value     String
+  updatedAt DateTime @updatedAt
+}
+
+
+model Message {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  phone     String?
+  message   String
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}

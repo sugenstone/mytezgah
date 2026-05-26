@@ -1,0 +1,169 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model User {
+  id        String   @id @default(cuid())
+  name      String?
+  email     String?  @unique
+  password  String?
+  image     String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Brand {
+  id                     String    @id @default(cuid())
+  name                   String
+  slug                   String    @unique
+  description            String?
+  logo                   String?
+  website                String?
+  isActive               Boolean   @default(true)
+  commonFeatures         String?   /// JSON array of feature strings
+  commonTechnicalDetails String?   /// JSON array of {key, value} objects
+  createdAt              DateTime  @default(now())
+  updatedAt              DateTime  @updatedAt
+  products               Product[]
+}
+
+model Product {
+  id               String         @id @default(cuid())
+  name             String
+  slug             String         @unique
+  description      String?
+  content          String?
+  price            Float?
+  isFeatured       Boolean        @default(false)
+  isNew            Boolean        @default(false)
+  isActive         Boolean        @default(true)
+  features         String?        /// JSON array of feature strings
+  technicalDetails String?        /// JSON array of {key, value} objects
+  metaTitle        String?
+  metaDescription  String?
+  mainImage        String?        /// Primary image URL (also used as 3D texture)
+  brandId          String?
+  surfacePresetId  String?
+  createdAt        DateTime       @default(now())
+  updatedAt        DateTime       @updatedAt
+  brand            Brand?         @relation(fields: [brandId], references: [id])
+  surfacePreset    SurfacePreset? @relation(fields: [surfacePresetId], references: [id])
+  images           Media[]
+}
+
+model SurfacePreset {
+  id                 String    @id @default(cuid())
+  name               String
+  description        String?
+  // PBR material parameters
+  roughness          Float     @default(0.5)
+  metalness          Float     @default(0.0)
+  clearcoat          Float     @default(0.0)
+  clearcoatRoughness Float     @default(0.1)
+  reflectivity       Float     @default(0.5)
+  envMapIntensity    Float     @default(1.0)
+  normalScale        Float     @default(0.5)
+  displacementScale  Float     @default(0.0)
+  textureRepeat      Float     @default(4.0)
+  baseColor          String    @default("#ffffff")
+  // Environment
+  environment        String    @default("studio")
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
+  products           Product[]
+}
+
+model Media {
+  id        String   @id @default(cuid())
+  url       String
+  name      String
+  type      String
+  size      Int
+  alt       String?
+  title     String?
+  productId String?
+  createdAt DateTime @default(now())
+  product   Product? @relation(fields: [productId], references: [id])
+}
+
+model Setting {
+  id        String   @id @default(cuid())
+  key       String   @unique
+  value     String
+  updatedAt DateTime @updatedAt
+}
+
+model Message {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  phone     String?
+  subject   String?
+  message   String
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Project {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  title       String
+  location    String?
+  description String?
+  content     String?
+  mainImage       String?
+  images          String?  /// JSON array of image URL strings
+  videoUrl        String?  /// YouTube URL or direct video URL
+  brandIds        String?  /// JSON array of brand IDs
+  productIds      String?  /// JSON array of product IDs
+  isActive        Boolean  @default(true)
+  isFeatured      Boolean  @default(false)
+  year            Int?
+  metaTitle       String?
+  metaDescription String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+model Post {
+  id              String    @id @default(cuid())
+  slug            String    @unique
+  title           String
+  excerpt         String?
+  content         String?   /// HTML from Tiptap editor
+  mainImage       String?
+  tags            String?   /// JSON array of tag strings
+  authorName      String?   @default("MyTezgah")
+  isPublished     Boolean   @default(false)
+  publishedAt     DateTime?
+  readTime        Int?      /// Estimated read time in minutes
+  metaTitle       String?
+  metaDescription String?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+}
+
+model PageBlock {
+  id        String            @id @default(cuid())
+  type      String            /// "hero" | "page_intro" | "content_image" | "grid" | "stats" | "process" | "contact"
+  data      String            /// JSON-encoded block payload
+  visible   Boolean           @default(true)
+  createdAt DateTime          @default(now())
+  updatedAt DateTime          @updatedAt
+  pages     PageBlockOnPage[]
+}
+
+model PageBlockOnPage {
+  blockId   String
+  page      String
+  order     Int
+  block     PageBlock @relation(fields: [blockId], references: [id], onDelete: Cascade)
+
+  @@id([blockId, page])
+  @@index([page, order])
+}
